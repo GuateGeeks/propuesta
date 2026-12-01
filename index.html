@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GuateGeeks · Robótica y tecnología educativa para Nicaragua</title>
+<meta name="description" content="Propuesta de valor de GuateGeeks: el reto educativo de Nicaragua, cómo ayudamos a resolverlo y lo que podemos construir juntos.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GuateGeeks · Robótica y tecnología educativa para Nicaragua">
+<meta property="og:description" content="Propuesta de valor de GuateGeeks: el reto educativo de Nicaragua, cómo ayudamos a resolverlo y lo que podemos construir juntos.">
+<meta property="og:image" content="https://guategeeks.com/propuesta/img/og.jpg">
+<meta property="og:url" content="https://guategeeks.com/propuesta/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#321853">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Línea gráfica GuateGeeks: ciruela #321853, morado #6942a1, lavanda #eee4fb,
+   crema #fffaf3, coral #ef8556, amarillo #ffc857, azul del logo #1a7fa5. Tipografía Inter. */
+
+section { counter-increment: page; }
+
+.slide {
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  font-family: "Inter", Arial, sans-serif;
+  color: #321853;
+}
+.slide.center { justify-content: center; }
+.slide.dark { color: #ffffff; }
+
+.eyebrow { font-size: 26px; font-weight: 700; letter-spacing: 0.02em; color: #6942a1; margin: 0; }
+.dark .eyebrow { color: #ffc857; }
+.hero { font-size: 112px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02; margin: 0; }
+.title { font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; margin: 0; }
+.lead { font-size: 32px; line-height: 1.4; color: #6d5879; margin: 0; }
+.dark .lead { color: #e9e0f6; }
+.body { font-size: 28px; line-height: 1.45; color: #4a3a5c; margin: 0; }
+.dark .body { color: #e9e0f6; }
+.bignum { font-size: 180px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; color: #ef8556; margin: 0; }
+
+.chips { display: flex; gap: 14px; align-items: center; }
+.chip { font-size: 24px; font-weight: 700; padding: 8px 22px; border-radius: 256px; margin: 0; }
+.lv-pre { background: #ef8556; color: #321853; }
+.lv-prim { background: #ffc857; color: #321853; }
+.lv-sec { background: #6942a1; color: #ffffff; }
+
+.pills { display: flex; gap: 14px; }
+.pill { font-size: 24px; font-weight: 600; color: #4a2f78; background: #eee4fb; padding: 10px 22px; border-radius: 256px; margin: 0; }
+.dark .pill { background: #4a2f78; color: #ffffff; }
+
+.cards { display: flex; gap: 28px; }
+.card {
+  flex: 1;
+  background: #ffffff;
+  border: 2px solid #e5dfe9;
+  border-radius: 28px;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: 0 16px 40px rgba(50, 24, 83, 0.08);
+}
+.card h3 { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; margin: 0; }
+.card p { font-size: 25px; line-height: 1.42; color: #4a3a5c; margin: 0; }
+.card .tag { font-size: 24px; font-weight: 700; color: #6942a1; }
+.card .fig { font-size: 52px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: #321853; }
+.dcard { background: #4a2f78; border-color: #5d3f8f; box-shadow: none; }
+.dcard h3 { color: #ffffff; }
+.dcard p { color: #e9e0f6; }
+
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.hd { display: flex; gap: 16px; align-items: center; }
+.badge { width: 80px; height: 80px; border-radius: 40px; display: flex; align-items: center; justify-content: center; flex: none; }
+
+.kpi { font-size: 88px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #1a7fa5; margin: 0; }
+.kpi-sm { font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #1a7fa5; margin: 0; }
+.kl { font-size: 25px; line-height: 1.35; color: #321853; font-weight: 600; margin: 0; }
+.ks { font-size: 24px; line-height: 1.35; color: #6d5879; margin: 0; }
+
+.checks { display: flex; flex-direction: column; gap: 16px; }
+.check { display: flex; gap: 16px; align-items: flex-start; }
+.check p { font-size: 25px; line-height: 1.4; color: #321853; margin: 0; }
+.check.no p { color: #6d5879; }
+
+.matrix { display: flex; flex-direction: column; }
+.mrow { display: grid; grid-template-columns: 440px 1fr 1fr 1fr 220px; align-items: center; border-bottom: 2px solid #e5dfe9; padding: 12px 0; }
+.mrow.head { border-bottom: 3px solid #321853; padding-top: 0; }
+.mcell { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.mname { font-size: 30px; font-weight: 800; color: #321853; margin: 0; }
+.mhw { font-size: 24px; color: #6d5879; margin: 0; }
+.mnote { font-size: 24px; color: #6d5879; margin: 0; }
+.dash { font-size: 32px; color: #b4a8c2; margin: 0; }
+.dot { width: 56px; height: 56px; border-radius: 28px; display: flex; align-items: center; justify-content: center; }
+.ratio { font-size: 40px; font-weight: 800; color: #321853; margin: 0; }
+
+.card .kpi { font-size: 88px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #1a7fa5; }
+.card .kpi-sm { font-size: 64px; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: #1a7fa5; }
+.card .chip { font-size: 24px; font-weight: 700; }
+.card .lv-pre, .card .lv-prim { color: #321853; }
+.card .lv-sec { color: #ffffff; }
+
+.src { font-size: 24px; line-height: 1.4; color: #4a3a5c; margin: 0; }
+
+.ftr { position: absolute; left: 128px; bottom: 44px; width: 1664px; display: flex; align-items: center; gap: 24px; }
+.ftr .sec { flex: 1; font-size: 24px; color: #6d5879; margin: 0; }
+.ftr .pg { font-size: 24px; font-weight: 700; color: #6942a1; margin: 0; }
+.pg::after { content: counter(page); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0px); }
+}
+@keyframes fadein {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes settle {
+  from { opacity: 0; transform: scale(1.06); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pop {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0px) scale(1); }
+}
+.anim { animation: rise 600ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i) * 110ms); }
+.photo { animation: settle 1200ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.fade { animation: fadein 900ms ease-out both; }
+.popin { animation: pop 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: 300ms; }
+
+/* Visor web */
+html, body { margin: 0; height: 100%; background: #1d0e31; overflow: hidden; }
+body { font-family: "Inter", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+#wrap { position: fixed; inset: 0; overflow: hidden; }
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; box-shadow: 0 30px 80px rgba(0,0,0,.45); overflow: hidden; }
+#stage > section { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; }
+#stage > section:not(.on) { display: none; }
+.pg::after { content: none; }
+.ico { display: block; }
+#bar { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; align-items: center; justify-content: center; gap: 16px; color: #e9e0f6; font: 600 15px "Inter", Arial, sans-serif; z-index: 5; }
+#bar button { width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+#bar button:hover { background: rgba(255,255,255,.22); }
+#bar button:focus-visible { outline: 2px solid #ffc857; outline-offset: 2px; }
+#bar button:disabled { opacity: .35; cursor: default; }
+#count { min-width: 64px; text-align: center; font-variant-numeric: tabular-nums; }
+#prog { position: fixed; left: 0; top: 0; height: 4px; background: #ef8556; transition: width .3s ease; z-index: 5; }
+#rot { display: none; position: fixed; left: 0; right: 0; top: 24px; text-align: center; color: #e9e0f6; font: 600 15px "Inter", Arial, sans-serif; z-index: 5; }
+@media (orientation: portrait) and (max-width: 700px) { #rot { display: block; } }
+@media (prefers-reduced-motion: reduce) {
+  .anim, .photo, .fade, .popin { animation: none !important; }
+  #prog { transition: none; }
+}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<div id="wrap"><main id="stage" aria-live="polite">
+<section id="cover" class="slide center" style="background:#fffaf3" data-transition="fade">
+<img class="photo" src="img/portada.jpg" alt="Dos estudiantes de secundaria programan desde una laptop el robot que construyeron" width="864" height="1080" style="position:absolute;left:1056px;top:0px;object-fit:cover">
+<div class="popin" style="position:absolute;left:926px;top:410px;width:260px;height:260px;border-radius:130px;background:#ffffff;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(50,24,83,0.22)"><img src="img/ojos.png" alt="" width="200" height="111" style="object-fit:contain"></div>
+<img class="anim" src="img/logo-horizontal.png" alt="GuateGeeks" width="400" height="81" style="--i:0;object-fit:contain">
+<h1 class="hero anim" style="--i:2;width:800px">Robótica y tecnología educativa</h1>
+<p class="lead anim" style="--i:3;width:760px">Un programa para que cada estudiante aprenda haciendo, de preescolar a bachillerato.</p>
+<div class="pills anim" style="--i:4"><p class="pill">Robótica</p><p class="pill">Electrónica</p><p class="pill">Drones</p><p class="pill">Realidad virtual</p></div>
+
+</section>
+<section id="nosotros" class="slide" style="background:#fffaf3" data-transition="fade">
+<img class="photo" src="img/nosotros.jpg" alt="Estudiantes y docente construyen un robot; otros arman circuitos y exploran realidad virtual" width="612" height="824" style="position:absolute;left:1180px;top:128px;object-fit:cover;border-radius:28px">
+<p class="eyebrow anim" style="--i:0">Quiénes somos</p>
+<h2 class="title anim" style="--i:1;width:1000px">Llevamos la tecnología al aula para que se convierta en aprendizaje</h2>
+<p class="lead anim" style="--i:2;width:980px">GuateGeeks es una empresa guatemalteca de tecnología educativa. Desde 2021 diseñamos e implementamos programas de robótica y tecnología con instituciones educativas.</p>
+<div class="grid2 anim" style="--i:3;width:1000px;gap:20px">
+<div class="check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:40px;height:40px;color:#ef8556;flex:none"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><p><b>Programas por nivel</b>, de preescolar a bachillerato</p></div>
+<div class="check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:40px;height:40px;color:#ef8556;flex:none"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><p><b>Formación docente</b> y acompañamiento en el aula</p></div>
+<div class="check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:40px;height:40px;color:#ef8556;flex:none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><p><b>Equipamiento</b> seleccionado para cada edad</p></div>
+<div class="check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:40px;height:40px;color:#ef8556;flex:none"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><p><b>Plataforma propia</b> y medición de resultados</p></div>
+</div>
+<div class="anim" style="--i:4;display:flex;gap:48px">
+<div><p class="kpi-sm">+200</p><p class="ks">docentes formados</p></div>
+<div><p class="kpi-sm">+2,000</p><p class="ks">estudiantes en experiencias</p></div>
+<div><p class="kpi-sm">2021</p><p class="ks">en tecnología educativa</p></div>
+</div>
+<div class="ftr"><img src="img/logo-horizontal.png" alt="GuateGeeks" width="199" height="40" style="object-fit:contain"><p class="sec">Quiénes somos</p><p class="pg">2</p></div>
+
+</section>
+<section id="d-contexto" class="slide dark center" style="background:#321853" data-transition="fade">
+<svg class="fade" viewBox="0 0 900 900" width="900" height="900" aria-label="Decoración de órbitas" style="position:absolute;left:1020px;top:90px"><circle cx="450" cy="450" r="430" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="6 14"/><circle cx="450" cy="450" r="330" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/><circle cx="130" cy="210" r="16" fill="#ef8556"/><circle cx="800" cy="640" r="12" fill="#ffc857"/><circle cx="560" cy="122" r="9" fill="#5fbad6"/></svg>
+<div class="popin" style="position:absolute;left:1250px;top:320px;width:440px;height:440px;border-radius:220px;background:#ffffff;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px rgba(0,0,0,0.25)"><img loading="lazy" src="img/ojos.png" alt="" width="320" height="178" style="object-fit:contain"></div>
+<p class="bignum anim" style="--i:0">01</p>
+<h2 class="hero anim" style="--i:1;width:880px">El reto educativo de Nicaragua</h2>
+<p class="lead anim" style="--i:2;width:820px">Lo que aprenden los estudiantes, lo que pide el futuro y el tamaño del sistema.</p>
+</section>
+<section id="aprendizaje" class="slide" style="background:#fffaf3" data-transition="fade">
+<p class="eyebrow anim" style="--i:0">El reto · Aprendizaje</p>
+<h2 class="title anim" style="--i:1;width:1500px">Los estudiantes pasan años en la escuela, pero aprenden menos de lo que estudian</h2>
+<div style="display:flex;gap:56px;align-items:stretch">
+<div class="card anim" style="--i:2;flex:1.15;padding:44px;gap:26px">
+<p class="tag">Años de escuela frente a años de aprendizaje</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><p class="kl">Años de escuela esperados</p><p class="kpi-sm" style="color:#321853">10.8</p></div>
+<div style="height:36px;border-radius:18px;background:#321853;width:100%"></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><p class="kl">Equivalen a años de aprendizaje real</p><p class="kpi-sm" style="color:#ef8556">6.7</p></div>
+<div style="height:36px;border-radius:18px;background:#eee4fb;width:100%;display:flex"><div style="height:36px;border-radius:18px;background:#ef8556;width:62%"></div></div>
+</div>
+<p class="body"><b>Unos 4 años de escolaridad no se traducen en aprendizaje.</b></p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<div class="card anim" style="--i:3;background:#321853;border-color:#321853"><p class="kpi" style="color:#ffc857">79%</p><p style="color:#ffffff">de niñas y niños de 10 años no logra leer y comprender un texto sencillo.</p></div>
+<div class="card anim" style="--i:4"><p class="kpi">0.51</p><p>Índice de Capital Humano: quien nace hoy alcanzaría la mitad de su productividad posible.</p></div>
+</div>
+</div>
+<div class="ftr"><img loading="lazy" src="img/logo-horizontal.png" alt="GuateGeeks" width="199" height="40" style="object-fit:contain"><p class="sec">Fuentes: Banco Mundial, Índice de Capital Humano 2020 · Banco Mundial y UNESCO, pobreza de aprendizaje 2019</p><p class="pg">4</p></div>
+
+</section>
+<section id="erce" class="slide" style="background:#fffaf3" data-transition="fade">
+<p class="eyebrow anim" style="--i:0">El reto · Comparación regional</p>
+<h2 class="title anim" style="--i:1">La brecha aparece desde los primeros grados</h2>
+<div style="display:flex;gap:56px;align-items:center">
+<img loading="lazy" class="photo" src="img/aula-tradicional.jpg" alt="Aula tradicional con estudiantes en filas y una docente frente a la pizarra" width="600" height="560" style="object-fit:cover;border-radius:28px">
+<div style="flex:1;display:flex;flex-direction:column;gap:22px">
+<div class="anim" style="--i:2;display:grid;grid-template-columns:1fr 200px 200px;gap:0;border-bottom:3px solid #321853;padding-bottom:10px"><p class="ks">Puntaje promedio ERCE 2019</p><p class="kl" style="text-align:center">Nicaragua</p><p class="kl" style="text-align:center">Región</p></div>
+<div class="anim" style="--i:3;display:grid;grid-template-columns:1fr 200px 200px;align-items:center;border-bottom:2px solid #e5dfe9;padding-bottom:12px"><p class="kl">3.º grado · Lectura</p><p class="kpi-sm" style="text-align:center;font-size:52px">646</p><p class="kpi-sm" style="text-align:center;font-size:52px;color:#b4a8c2">697</p></div>
+<div class="anim" style="--i:4;display:grid;grid-template-columns:1fr 200px 200px;align-items:center;border-bottom:2px solid #e5dfe9;padding-bottom:12px"><p class="kl">3.º grado · Matemática</p><p class="kpi-sm" style="text-align:center;font-size:52px">663</p><p class="kpi-sm" style="text-align:center;font-size:52px;color:#b4a8c2">698</p></div>
+<div class="anim" style="--i:5;display:grid;grid-template-columns:1fr 200px 200px;align-items:center;border-bottom:2px solid #e5dfe9;padding-bottom:12px"><p class="kl">6.º grado · Lectura</p><p class="kpi-sm" style="text-align:center;font-size:52px">654</p><p class="kpi-sm" style="text-align:center;font-size:52px;color:#b4a8c2">696</p></div>
+<div class="anim" style="--i:6;display:grid;grid-template-columns:1fr 200px 200px;align-items:center;border-bottom:2px solid #e5dfe9;padding-bottom:12px"><p class="kl">6.º grado · Matemática</p><p class="kpi-sm" style="text-align:center;font-size:52px">663</p><p class="kpi-sm" style="text-align:center;font-size:52px;color:#b4a8c2">696</p></div>
+<div class="anim" style="--i:7;display:grid;grid-template-columns:1fr 200px 200px;align-items:center;padding-bottom:4px"><p class="kl">6.º grado · Ciencias</p><p class="kpi-sm" style="text-align:center;font-size:52px">669</p><p class="kpi-sm" style="text-align:center;font-size:52px;color:#b4a8c2">702</p></div>
+<p class="ks anim" style="--i:8">Nicaragua no participa en PISA, la prueba de 15 años: no hay una medición internacional de secundaria.</p>
+</div>
+</div>
+<div class="ftr"><img loading="lazy" src="img/logo-horizontal.png" alt="GuateGeeks" width="199" height="40" style="object-fit:contain"><p class="sec">Fuente: UNESCO-LLECE, ERCE 2019 (3.º y 6.º grado)</p><p class="pg">5</p></div>
+
+</section>
+<section id="futuro" class="slide" style="background:#fffaf3" data-transition="fade">
+<p class="eyebrow anim" style="--i:0">El reto · Futuro del trabajo</p>
+<h2 class="title anim" style="--i:1">El trabajo cambia más rápido que el aula</h2>
+<div class="cards">
+<div class="card anim" style="--i:2"><p class="tag">Global · 2030</p><p class="kpi">39%</p><p>de las habilidades clave de los trabajadores cambiará hacia 2030.</p></div>
+<div class="card anim" style="--i:3"><p class="tag">Global · empleadores</p><p class="kpi">86%</p><p>espera que la inteligencia artificial transforme su negocio.</p></div>
+<div class="card anim" style="--i:4"><p class="tag">Global · empleadores</p><p class="kpi">58%</p><p>espera el mismo impacto de la robótica y la automatización.</p></div>
+<div class="card anim" style="--i:5;background:#eee4fb;border-color:#d9cdea"><p class="tag">Nicaragua · 2025</p><p class="kpi" style="color:#6942a1">64%</p><p>de la población usa internet: unos 4.47 millones de personas.</p></div>
+</div>
+<p class="body anim" style="--i:6;width:1300px"><b>El reto no es solo poner tecnología.</b> Es cerrar una brecha de aprendizaje mientras preparamos a los estudiantes para un mundo que ya cambió.</p>
+<div class="ftr"><img loading="lazy" src="img/logo-horizontal.png" alt="GuateGeeks" width="199" height="40" style="object-fit:contain"><p class="sec">Fuentes: WEF, Future of Jobs Report 2025 · DataReportal, Digital 2025: Nicaragua</p><p class="pg">6</p></div>
+
+</section>
+<section id="alcance" class="slide" style="background:#fffaf3" data-transition="fade">
+<p class="eyebrow anim" style="--i:0">El reto · Tamaño del sistema</p>
+<h2 class="title anim" style="--i:1">1.8 millones de estudiantes que necesitan esta oportunidad</h2>
+<div class="grid3" style="gap:22px">
+<div class="card anim" style="padding:28px 32px;--i:2"><p class="kpi-sm">1.8 M</p><p class="kl">estudiantes matriculados en la educación pública</p><p class="ks">MINED · ciclo 2025</p></div>
+<div class="card anim" style="padding:28px 32px;--i:3"><p class="kpi-sm">+10,000</p><p class="kl">centros educativos públicos y privados</p><p class="ks">MINED · 2018</p></div>
+<div class="card anim" style="padding:28px 32px;--i:4"><p class="kpi-sm">+1,650</p><p class="kl">centros no estatales: privados y subvencionados</p><p class="ks">MINED · 2018</p></div>
+<div class="card anim" style="padding:28px 32px;--i:5"><p class="kpi-sm">42</p><p class="kl">centros tecnológicos del Tecnológico Nacional</p><p class="ks">INATEC · 2023</p></div>
+<div class="card anim" style="padding:28px 32px;--i:6"><p class="kpi-sm">539</p><p class="kl">aulas digitales móviles en 493 institutos de secundaria</p><p class="ks">MINED · plan de trabajo 2019</p></div>
+<div class="card anim" style="padding:28px 32px;--i:7;background:#eee4fb;border-color:#d9cdea"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:44px;height:44px;color:#6942a1"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><p class="kl">Cifras oficiales de distintos años</p><p class="ks">Se actualizan juntos antes de dimensionar el proyecto.</p></div>
+</div>
+<div class="ftr"><img loading="lazy" src="img/logo-horizontal.png" alt="GuateGeeks" width="199" height="40" style="object-fit:contain"><p class="sec">Fuentes: MINED, INATEC y medios que publican cifras oficiales</p><p class="pg">7</p></div>
+
+</section>
+<section id="oportunidad" class="slide dark" style="background:#321853" data-transition="fade">
+<p class="eyebrow anim" style="--i:0">El problema de fondo</p>
+<h2 class="title anim" style="--i:1;width:1500px">Poner tecnología en la escuela no basta: tiene que convertirse en aprendizaje</h2>
+<div class="cards">
+<div class="card dcard anim" style="--i:2"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:52px;height:52px;color:#ffc857"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><h3>Equipos sin integración</h3><p>La tecnología llega al centro, pero no siempre entra al plan de clase.</p></div>
+<div class="card dcard anim" style="--i:3"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:52px;height:52px;color:#ffc857"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>Adopción en una sola persona</h3><p>Sin formación continua, el programa depende de un docente especialista.</p></div>
+<div class="card dcard anim" style="--i:4"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:52px;height:52px;color:#ffc857"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg><h3>Experiencias sin evidencia</h3><p>Sin medición es difícil sostener, mostrar y ampliar el programa.</p></div>
+</div>
+<p class="lead anim" style="--i:5;width:1500px">Nuestra parte: <b style="color:#ffc857">integrar tecnología, contenido, docentes y medición</b> en una misma estrategia educativa.</p>
+
+</section>
+<section id="d-solucion" class="slide dark center" style="background:#321853" data-transition="fade">
+<svg class="fade" viewBox="0 0 900 900" width="900" height="900" aria-label="Decoración de órbitas" style="position:absolute;left:1020px;top:90px"><circle cx="450" cy="450" r="430" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="6 14"/><circle cx="450" cy="450" r="330" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/><circle cx="130" cy="210" r="16" fill="#ef8556"/><circle cx="800" cy="640" r="12" fill="#ffc857"/><circle cx="560" cy="122" r="9" fill="#5fbad6"/></svg>
+<div class="popin" style="position:absolute;left:1250px;top:320px;width:440px;height:440px;border-radius:220px;background:#ffffff;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px rgba(0,0,0,0.25)"><img loading="lazy" src="img/ojos.png" alt="" width="320" height="178" style="object-fit:contain"></div>
+<p class="bignum anim" style="--i:0">02</p>
+<h2 class="hero anim" style="--i:1;width:880px">Nuestra propuesta de valor</h2>
+<p class="lead anim" style="--i:2;width:820px">Cómo ayudamos a cerrar la brecha, con experiencias por nivel y servicios que sostienen el programa.</p>
+</section>
+<section id="propuesta" class="slide" style="background:#fffaf3;gap:20px" data-transition="fade">
+<p class="eyebrow anim" style="--i:0">Propuesta de valor</p>
+<h2 class="title anim" style="--i:1">Cómo ayudamos a resolver el reto</h2>
+<div class="anim" style="--i:2;display:grid;grid-template-columns:540px 72px 1fr;align-items:center;gap:0"><p class="ks" style="font-weight:700">El reto</p><p></p><p class="ks" style="font-weight:700;color:#6942a1">Nuestra respuesta</p></div>
+<div class="anim" style="--i:3;display:grid;grid-template-columns:540px 72px 1fr;align-items:center"><div style="background:#ffffff;border:2px solid #e5dfe9;border-radius:22px;padding:16px 28px"><p class="kl">Brecha de aprendizaje desde primaria</p></div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:40px;height:40px;color:#ef8556;justify-self:center"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><div style="background:#eee4fb;border-radius:22px;padding:16px 28px"><p class="kl"><b>Aprender haciendo:</b> matemática, ciencias y lectura aplicadas en retos reales.</p></div></div>
+<div class="anim" style="--i:4;display:grid;grid-template-columns:540px 72px 1fr;align-items:center"><div style="background:#ffffff;border:2px solid #e5dfe9;border-radius:22px;padding:16px 28px"><p class="kl">Un mundo laboral que pide nuevas habilidades</p></div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:40px;height:40px;color:#ef8556;justify-self:center"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><div style="background:#eee4fb;border-radius:22px;padding:16px 28px"><p class="kl"><b>Programación, pensamiento computacional</b> y trabajo en equipo, de preescolar a bachillerato.</p></div></div>
+<div class="anim" style="--i:5;display:grid;grid-template-columns:540px 72px 1fr;align-items:center"><div style="background:#ffffff;border:2px solid #e5dfe9;border-radius:22px;padding:16px 28px"><p class="kl">Docentes sin formación en tecnología</p></div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:40px;height:40px;color:#ef8556;justify-self:center"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><div style="background:#eee4fb;border-radius:22px;padding:16px 28px"><p class="kl"><b>Formación y acompañamiento</b> para que cada docente lo sostenga.</p></div></div>
+<div class="anim" style="--i:6;display:grid;grid-template-columns:540px 72px 1fr;align-items:center"><div style="background:#ffffff;border:2px solid #e5dfe9;border-radius:22px;padding:16px 28px"><p class="kl">Programas sin continuidad ni evidencia</p></div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:40px;height:40px;color:#ef8556;justify-self:center"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><div style="background:#eee4fb;border-radius:22px;padding:16px 28px"><p class="kl"><b>Plataforma, seguimiento y medición</b> de resultados durante todo el programa.</p></div></div>
+<div class="anim" style="--i:7;background:#321853;border-radius:24px;padding:26px 36px"><p class="body" style="color:#ffffff">No vendemos un kit: <b style="color:#ffc857">instalamos una capacidad educativa</b> que la institución puede operar, sostener y mostrar.</p></div>
+<div class="ftr"><img loading="lazy" src="img/logo-horizontal.png" alt="GuateGeeks" width="199" height="40" style="object-fit:contain"><p class="sec">Propuesta de valor</p><p class="pg">10</p></div>
+
+</section>
+<section id="niveles" class="slide" style="background:#fffaf3;gap:28px" data-transition="fade">
+<p class="eyebrow anim" style="--i:0">Propuesta de valor · Experiencias por nivel</p>
+<h2 class="title anim" style="--i:1">De preescolar a bachillerato</h2>
+<div class="cards" style="gap:24px">
+<div class="card anim" style="--i:2;padding:0;overflow:hidden;gap:0"><img loading="lazy" class="photo" src="img/preescolar.jpg" alt="Niñas y niños de preescolar programan la ruta de un robot sobre un tapete" width="398" height="260" style="display:block;object-fit:cover;width:100%"><div style="padding:26px 28px;display:flex;flex-direction:column;gap:12px"><p class="chip lv-pre" style="align-self:flex-start">Preescolar</p><h3 style="font-size:30px">Primeras secuencias</h3><p>Orden, orientación y lógica jugando con robots.</p></div></div>
+<div class="card anim" style="--i:3;padding:0;overflow:hidden;gap:0"><img loading="lazy" class="photo" src="img/primaria.jpg" alt="Dos niños de primaria controlan desde una tableta el robot que armaron" width="398" height="260" style="display:block;object-fit:cover;width:100%"><div style="padding:26px 28px;display:flex;flex-direction:column;gap:12px"><p class="chip lv-prim" style="align-self:flex-start">Primaria</p><h3 style="font-size:30px">Construir y programar</h3><p>Robots, circuitos y vuelo para aplicar matemática y ciencias.</p></div></div>
+<div class="card anim" style="--i:4;padding:0;overflow:hidden;gap:0"><img loading="lazy" class="photo" src="img/secundaria.jpg" alt="Dos estudiantes de secundaria arman y prueban un robot" width="398" height="260" style="display:block;object-fit:cover;width:100%"><div style="padding:26px 28px;display:flex;flex-direction:column;gap:12px"><p class="chip lv-sec" style="align-self:flex-start">Secundaria</p><h3 style="font-size:30px">Diseñar soluciones</h3><p>Sensores, datos y prototipos para resolver problemas reales.</p></div></div>
+<div class="card anim" style="--i:5;padding:0;overflow:hidden;gap:0"><img loading="lazy" class="photo" src="img/bachillerato.jpg" alt="Estudiantes de bachillerato exploran una clase de ciencias con realidad virtual junto a su docente" width="398" height="260" style="display:block;object-fit:cover;width:100%"><div style="padding:26px 28px;display:flex;flex-direction:column;gap:12px"><p class="chip" style="align-self:flex-start;background:#321853;color:#ffffff">Bachillerato</p><h3 style="font-size:30px">Proyectos de futuro</h3><p>Automatización, inmersión y proyectos que conectan con carreras técnicas.</p></div></div>
+</div>
+<div class="ftr"><img loading="lazy" src="img/logo-horizontal.png" alt="GuateGeeks" width="199" height="40" style="object-fit:contain"><p class="sec">Primaria 1.º–6.º · secundaria 7.º–11.º, con bachillerato al cierre</p><p class="pg">11</p></div>
+
+</section>
+<section id="aula" class="slide" style="background:#fffaf3" data-transition="fade">
+<p class="eyebrow anim" style="--i:0">Propuesta de valor · En el aula</p>
+<h2 class="title anim" style="--i:1">Estudiantes que crean con tecnología</h2>
+<div style="display:grid;grid-template-columns:760px 1fr 1fr;grid-template-rows:290px 290px;gap:20px">
+<div class="anim" style="--i:2;grid-row:1 / 3;position:relative;border-radius:28px;overflow:hidden"><img loading="lazy" class="photo" src="img/electronica.jpg" alt="Tres estudiantes arman juntos un circuito electrónico" width="760" height="600" style="display:block;object-fit:cover;width:760px;height:600px"><p class="pill" style="position:absolute;left:24px;bottom:24px;background:#321853;color:#ffffff">Electrónica · trabajo en equipo</p></div>
+<div class="anim" style="--i:3;position:relative;border-radius:24px;overflow:hidden"><img loading="lazy" class="photo" src="img/drones.jpg" alt="Niña y niño de primaria con su docente frente a un dron educativo sobre un mapa" width="442" height="290" style="display:block;object-fit:cover;width:100%;height:290px"><p class="pill" style="position:absolute;left:18px;bottom:18px;background:#ffc857;color:#321853">Drones</p></div>
+<div class="anim" style="--i:4;position:relative;border-radius:24px;overflow:hidden"><img loading="lazy" class="photo" src="img/robotica.jpg" alt="Dos estudiantes ensamblan piezas para su robot" width="442" height="290" style="display:block;object-fit:cover;width:100%;height:290px"><p class="pill" style="position:absolute;left:18px;bottom:18px;background:#ef8556;color:#321853">Robótica</p></div>
+<div class="anim" style="--i:5;position:relative;border-radius:24px;overflow:hidden"><img loading="lazy" class="photo" src="img/robot-construccion.jpg" alt="Dos estudiantes construyen un robot" width="442" height="290" style="display:block;object-fit:cover;width:100%;height:290px"><p class="pill" style="position:absolute;left:18px;bottom:18px;background:#6942a1;color:#ffffff">Programación</p></div>
+<div class="anim" style="--i:6;position:relative;border-radius:24px;overflow:hidden"><img loading="lazy" class="photo" src="img/portada.jpg" alt="Dos estudiantes programan desde una laptop el robot que construyeron" width="442" height="290" style="display:block;object-fit:cover;width:100%;height:290px"><p class="pill" style="position:absolute;left:18px;bottom:18px;background:#1a7fa5;color:#ffffff">Prueba y mejora</p></div>
+</div>
+<div class="ftr"><img loading="lazy" src="img/logo-horizontal.png" alt="GuateGeeks" width="199" height="40" style="object-fit:contain"><p class="sec">Propuesta de valor</p><p class="pg">12</p></div>
+
+</section>
+<section id="metodologia" class="slide" style="background:#fffaf3" data-transition="fade">
+<p class="eyebrow anim" style="--i:0">Propuesta de valor · Metodología</p>
+<h2 class="title anim" style="--i:1">Aprender haciendo, en cuatro fases</h2>
+<div class="cards" style="gap:16px">
+<div class="card anim" style="--i:2"><div class="badge" style="background:#ef8556"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:44px;height:44px;color:#321853"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div><h3>1. Explorar</h3><p>Se plantea la pregunta central y se activan los saberes previos.</p></div>
+<svg class="ico" viewBox="0 0 40 24" aria-hidden="true" style="width:40px;height:24px;align-self:center;flex:none"><path d="M2 12h30" stroke="#ef8556" stroke-width="4" fill="none"/><path d="M28 4l10 8-10 8z" fill="#ef8556"/></svg>
+<div class="card anim" style="--i:3"><div class="badge" style="background:#ffc857"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:44px;height:44px;color:#321853"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3>2. Construir</h3><p>Los estudiantes, en equipo, arman y programan su proyecto.</p></div>
+<svg class="ico" viewBox="0 0 40 24" aria-hidden="true" style="width:40px;height:24px;align-self:center;flex:none"><path d="M2 12h30" stroke="#ef8556" stroke-width="4" fill="none"/><path d="M28 4l10 8-10 8z" fill="#ef8556"/></svg>
+<div class="card anim" style="--i:4"><div class="badge" style="background:#6942a1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:44px;height:44px;color:#ffffff"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div><h3>3. Probar y medir</h3><p>Se prueba con criterios claros, se mide y se ajusta.</p></div>
+<svg class="ico" viewBox="0 0 40 24" aria-hidden="true" style="width:40px;height:24px;align-self:center;flex:none"><path d="M2 12h30" stroke="#ef8556" stroke-width="4" fill="none"/><path d="M28 4l10 8-10 8z" fill="#ef8556"/></svg>
+<div class="card anim" style="--i:5"><div class="badge" style="background:#1a7fa5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:44px;height:44px;color:#ffffff"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></div><h3>4. Reflexionar</h3><p>Se documenta en la bitácora y se explica la solución.</p></div>
+</div>
+<div class="anim" style="--i:6;background:#eee4fb;border-radius:24px;padding:32px 40px;display:flex;gap:48px">
+<p class="body" style="flex:1"><b>Aprender haciendo</b><br>En equipos, con una pregunta central por módulo.</p>
+<p class="body" style="flex:1"><b>Medir y justificar</b><br>Cada cambio se respalda con una prueba.</p>
+<p class="body" style="flex:1"><b>Documentar</b><br>Decisiones, errores y resultados en la bitácora.</p>
+</div>
+<div class="ftr"><img loading="lazy" src="img/logo-horizontal.png" alt="GuateGeeks" width="199" height="40" style="object-fit:contain"><p class="sec">Propuesta de valor</p><p class="pg">13</p></div>
+
+</section>
+<section id="acompanamiento" class="slide" style="background:#fffaf3" data-transition="fade">
+<div class="fade" style="position:absolute;left:1132px;top:300px;width:660px;height:520px;background:#eee4fb;border-radius:28px;display:flex;align-items:center;justify-content:center"><img loading="lazy" src="img/plataforma.webp" alt="Vista previa de la plataforma Socrates Aprende" width="600" height="460" style="object-fit:contain"></div>
+<p class="eyebrow anim" style="--i:0">Propuesta de valor · Servicios</p>
+<h2 class="title anim" style="--i:1">Servicios que sostienen el programa</h2>
+<div class="checks anim" style="--i:2;width:920px;gap:22px">
+<div class="check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:44px;height:44px;color:#6942a1;flex:none"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg><p><b>Capacitación docente</b> para adoptar y sostener el programa.</p></div>
+<div class="check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:44px;height:44px;color:#6942a1;flex:none"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><p><b>Integración curricular</b>: cada experiencia conectada con el plan de clase.</p></div>
+<div class="check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:44px;height:44px;color:#6942a1;flex:none"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><p><b>Recursos para el aula</b>: actividades, guías, retos y bitácoras.</p></div>
+<div class="check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:44px;height:44px;color:#6942a1;flex:none"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><p><b>Seguimiento y soporte</b> durante todo el plazo.</p></div>
+<div class="check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:44px;height:44px;color:#6942a1;flex:none"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><p><b>Socrates Aprende</b>: plataforma propia de planificación, práctica y retroalimentación.</p></div>
+</div>
+<p class="ks anim" style="--i:3;width:920px">El contenido de Socrates sigue hoy el currículo de Guatemala; su adaptación al currículo de Nicaragua se define en conjunto.</p>
+<div class="ftr"><img loading="lazy" src="img/logo-horizontal.png" alt="GuateGeeks" width="199" height="40" style="object-fit:contain"><p class="sec">Propuesta de valor</p><p class="pg">14</p></div>
+
+</section>
+<section id="ruta" class="slide" style="background:#fffaf3" data-transition="fade">
+<p class="eyebrow anim" style="--i:0">Propuesta de valor · Implementación</p>
+<h2 class="title anim" style="--i:1">Una ruta que empieza con diagnóstico</h2>
+<div class="cards" style="gap:16px">
+<div class="card anim" style="--i:2"><p class="fig" style="color:#ef8556">01</p><h3>Diagnóstico</h3><p>Necesidad curricular y tecnológica de cada institución.</p></div>
+<svg class="ico" viewBox="0 0 40 24" aria-hidden="true" style="width:40px;height:24px;align-self:center;flex:none"><path d="M2 12h30" stroke="#6942a1" stroke-width="4" fill="none"/><path d="M28 4l10 8-10 8z" fill="#6942a1"/></svg>
+<div class="card anim" style="--i:3"><p class="fig" style="color:#ef8556">02</p><h3>Configuración</h3><p>Experiencias, plazo y acompañamiento a la medida.</p></div>
+<svg class="ico" viewBox="0 0 40 24" aria-hidden="true" style="width:40px;height:24px;align-self:center;flex:none"><path d="M2 12h30" stroke="#6942a1" stroke-width="4" fill="none"/><path d="M28 4l10 8-10 8z" fill="#6942a1"/></svg>
+<div class="card anim" style="--i:4"><p class="fig" style="color:#ef8556">03</p><h3>Implementación</h3><p>Formación docente, trabajo con estudiantes y soporte.</p></div>
+<svg class="ico" viewBox="0 0 40 24" aria-hidden="true" style="width:40px;height:24px;align-self:center;flex:none"><path d="M2 12h30" stroke="#6942a1" stroke-width="4" fill="none"/><path d="M28 4l10 8-10 8z" fill="#6942a1"/></svg>
+<div class="card anim" style="--i:5"><p class="fig" style="color:#ef8556">04</p><h3>Expansión</h3><p>Renovar, ampliar a más áreas y evolucionar.</p></div>
+</div>
+<div class="anim" style="--i:6;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px">
+<div style="background:#321853;border-radius:24px;padding:26px 30px"><p class="kl" style="color:#ffc857">Diferenciación</p><p class="ks" style="color:#e9e0f6">Experiencias visibles para familias y estudiantes.</p></div>
+<div style="background:#321853;border-radius:24px;padding:26px 30px"><p class="kl" style="color:#ffc857">Adopción transversal</p><p class="ks" style="color:#e9e0f6">De un docente especialista a varias áreas.</p></div>
+<div style="background:#321853;border-radius:24px;padding:26px 30px"><p class="kl" style="color:#ffc857">Continuidad</p><p class="ks" style="color:#e9e0f6">Plataforma, planificación y soporte.</p></div>
+<div style="background:#321853;border-radius:24px;padding:26px 30px"><p class="kl" style="color:#ffc857">Evidencia</p><p class="ks" style="color:#e9e0f6">Uso y resultados que se documentan y mejoran.</p></div>
+</div>
+<div class="ftr"><img loading="lazy" src="img/logo-horizontal.png" alt="GuateGeeks" width="199" height="40" style="object-fit:contain"><p class="sec">Propuesta de valor</p><p class="pg">15</p></div>
+
+</section>
+<section id="d-juntos" class="slide dark center" style="background:#321853" data-transition="fade">
+<svg class="fade" viewBox="0 0 900 900" width="900" height="900" aria-label="Decoración de órbitas" style="position:absolute;left:1020px;top:90px"><circle cx="450" cy="450" r="430" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="6 14"/><circle cx="450" cy="450" r="330" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/><circle cx="130" cy="210" r="16" fill="#ef8556"/><circle cx="800" cy="640" r="12" fill="#ffc857"/><circle cx="560" cy="122" r="9" fill="#5fbad6"/></svg>
+<div class="popin" style="position:absolute;left:1250px;top:320px;width:440px;height:440px;border-radius:220px;background:#ffffff;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px rgba(0,0,0,0.25)"><img loading="lazy" src="img/ojos.png" alt="" width="320" height="178" style="object-fit:contain"></div>
+<p class="bignum anim" style="--i:0">03</p>
+<h2 class="hero anim" style="--i:1;width:880px">Construyamos juntos</h2>
+<p class="lead anim" style="--i:2;width:820px">Una alianza para que más estudiantes en Nicaragua aprendan con tecnología y se preparen para el futuro.</p>
+</section>
+<section id="construir" class="slide" style="background:#fffaf3" data-transition="fade">
+<p class="eyebrow anim" style="--i:0">Construyamos juntos · Posibilidades</p>
+<h2 class="title anim" style="--i:1">Lo que podríamos construir en Nicaragua</h2>
+<div class="grid2" style="gap:24px">
+<div class="card anim" style="--i:2;flex-direction:row;gap:24px;align-items:flex-start"><div class="badge" style="background:#ef8556"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:44px;height:44px;color:#321853"><polygon points="6 3 20 12 6 21 6 3"/></svg></div><div style="display:flex;flex-direction:column;gap:8px"><h3>Un programa piloto</h3><p>En un grupo de escuelas, para demostrar resultados antes de crecer.</p></div></div>
+<div class="card anim" style="--i:3;flex-direction:row;gap:24px;align-items:flex-start"><div class="badge" style="background:#ffc857"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:44px;height:44px;color:#321853"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><div style="display:flex;flex-direction:column;gap:8px"><h3>Formación de docentes</h3><p>Una red de docentes y formadores locales que sostenga el programa.</p></div></div>
+<div class="card anim" style="--i:4;flex-direction:row;gap:24px;align-items:flex-start"><div class="badge" style="background:#6942a1"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:44px;height:44px;color:#ffffff"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></div><div style="display:flex;flex-direction:column;gap:8px"><h3>Espacios de innovación</h3><p>Aulas donde los estudiantes construyen, programan y prueban sus ideas.</p></div></div>
+<div class="card anim" style="--i:5;flex-direction:row;gap:24px;align-items:flex-start"><div class="badge" style="background:#1a7fa5"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:44px;height:44px;color:#ffffff"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div style="display:flex;flex-direction:column;gap:8px"><h3>Retos y encuentros</h3><p>Ferias y competencias que muestran el talento de los estudiantes.</p></div></div>
+</div>
+<div class="anim" style="--i:6;background:#321853;border-radius:24px;padding:26px 36px"><p class="body" style="color:#ffffff">El alcance, los niveles y la forma de trabajo <b style="color:#ffc857">los diseñamos juntos</b>, a partir de su visión y del impacto que quieren lograr.</p></div>
+<div class="ftr"><img loading="lazy" src="img/logo-horizontal.png" alt="GuateGeeks" width="199" height="40" style="object-fit:contain"><p class="sec">Construyamos juntos</p><p class="pg">17</p></div>
+
+</section>
+<section id="conocernos" class="slide" style="background:#fffaf3" data-transition="fade">
+<p class="eyebrow anim" style="--i:0">Construyamos juntos · Próximos pasos</p>
+<h2 class="title anim" style="--i:1">Primero, queremos conocerlos</h2>
+<div style="display:flex;gap:40px;align-items:stretch">
+<div class="card anim" style="--i:2;flex:1.1;background:#eee4fb;border-color:#d9cdea;gap:32px;padding:48px">
+<p class="tag">Preguntas para empezar la conversación</p>
+<div class="checks" style="gap:34px">
+<div class="check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:36px;height:36px;color:#6942a1;flex:none"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><p>¿Qué impacto quieren lograr en la educación del país?</p></div>
+<div class="check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:36px;height:36px;color:#6942a1;flex:none"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><p>¿En qué comunidades, escuelas y niveles quieren empezar?</p></div>
+<div class="check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:36px;height:36px;color:#6942a1;flex:none"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><p>¿Con qué instituciones y aliados trabajan hoy?</p></div>
+<div class="check"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:36px;height:36px;color:#6942a1;flex:none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><p>¿Qué horizonte y qué escala imaginan?</p></div>
+</div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="card anim" style="--i:3;flex-direction:row;align-items:center;gap:28px;padding:40px 34px"><p class="fig" style="color:#ef8556;width:44px">1</p><div><h3 style="font-size:30px">Conversación</h3><p>Conocer su visión y sus objetivos.</p></div></div>
+<div class="card anim" style="--i:4;flex-direction:row;align-items:center;gap:28px;padding:40px 34px"><p class="fig" style="color:#ef8556;width:44px">2</p><div><h3 style="font-size:30px">Diagnóstico</h3><p>Escuelas, docentes y necesidades.</p></div></div>
+<div class="card anim" style="--i:5;flex-direction:row;align-items:center;gap:28px;padding:40px 34px"><p class="fig" style="color:#ef8556;width:44px">3</p><div><h3 style="font-size:30px">Diseño conjunto</h3><p>Un programa a la medida de su propósito.</p></div></div>
+</div>
+</div>
+<div class="ftr"><img loading="lazy" src="img/logo-horizontal.png" alt="GuateGeeks" width="199" height="40" style="object-fit:contain"><p class="sec">Construyamos juntos</p><p class="pg">18</p></div>
+
+</section>
+<section id="cierre" class="slide dark center" style="background:#321853" data-transition="fade">
+<svg class="fade" viewBox="0 0 900 900" width="900" height="900" aria-label="Decoración de órbitas" style="position:absolute;left:1020px;top:90px"><circle cx="450" cy="450" r="430" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="2" stroke-dasharray="6 14"/><circle cx="450" cy="450" r="330" fill="none" stroke="#ffffff" stroke-opacity="0.12" stroke-width="2"/><circle cx="130" cy="210" r="16" fill="#ef8556"/><circle cx="800" cy="640" r="12" fill="#ffc857"/><circle cx="560" cy="122" r="9" fill="#5fbad6"/></svg>
+<div class="popin" style="position:absolute;left:1220px;top:290px;width:500px;height:500px;border-radius:250px;background:#ffffff;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px rgba(0,0,0,0.25)"><img loading="lazy" src="img/logo.png" alt="GuateGeeks" width="400" height="400" style="object-fit:contain"></div>
+<h2 class="hero anim" style="--i:1;width:880px">Llevemos la robótica a las aulas de Nicaragua</h2>
+</section>
+</main></div>
+<p id="rot">Gira el teléfono para ver la presentación más grande</p>
+<nav id="bar" aria-label="Navegación de diapositivas">
+<button id="prev" type="button" aria-label="Diapositiva anterior"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+<span id="count">1 / 19</span>
+<button id="next" type="button" aria-label="Diapositiva siguiente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+<button id="full" type="button" aria-label="Pantalla completa"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+</nav>
+<script>
+(function () {
+  var stage = document.getElementById('stage');
+  var slides = Array.prototype.slice.call(stage.children);
+  var n = slides.length, cur = 0;
+  var count = document.getElementById('count'), prog = document.getElementById('prog');
+  var prev = document.getElementById('prev'), next = document.getElementById('next');
+  function fit() {
+    var barH = 56, pad = Math.min(window.innerWidth, window.innerHeight) < 600 ? 6 : 32;
+    var s = Math.min((window.innerWidth - pad * 2) / 1920, (window.innerHeight - barH - pad * 2) / 1080);
+    stage.style.transform = 'scale(' + s + ') translate(-50%, calc(-50% - ' + (barH / 2 / s) + 'px))';
+  }
+  function show(i, push) {
+    i = Math.max(0, Math.min(n - 1, i));
+    slides[cur].classList.remove('on');
+    cur = i;
+    slides[cur].classList.add('on');
+    count.textContent = (cur + 1) + ' / ' + n;
+    prog.style.width = ((cur + 1) / n * 100) + '%';
+    prev.disabled = cur === 0; next.disabled = cur === n - 1;
+    var h = '#' + slides[cur].id;
+    if (push !== false && location.hash !== h) history.replaceState(null, '', h);
+  }
+  function fromHash() {
+    var id = location.hash.slice(1), k = slides.findIndex(function (s) { return s.id === id; });
+    return k < 0 ? 0 : k;
+  }
+  prev.onclick = function () { show(cur - 1); };
+  next.onclick = function () { show(cur + 1); };
+  document.getElementById('full').onclick = function () {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  };
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0) { e.preventDefault(); show(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); show(cur - 1); }
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(n - 1);
+  });
+  stage.addEventListener('click', function (e) {
+    var r = stage.getBoundingClientRect();
+    show(e.clientX < r.left + r.width * 0.3 ? cur - 1 : cur + 1);
+  });
+  var x0 = null, y0 = null;
+  document.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', function () { show(fromHash(), false); });
+  fit();
+  show(fromHash(), false);
+})();
+</script>
+</body>
+</html>
